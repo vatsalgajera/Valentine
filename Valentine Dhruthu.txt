@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Dhruthu ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      max-width: 360px;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .photo {
+      width: 100%;
+      border-radius: 16px;
+      margin: 15px 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    button {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 6px;
+    }
+
+    .yes {
+      background: #fff;
+      color: #ff4d6d;
+      font-weight: bold;
+      z-index: 2;
+    }
+
+    .no {
+      background: transparent;
+      color: white;
+      border: 1px solid white;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Dhruthu ❤️</h1>
+
+    <img src="us.jpg" alt="Us ❤️" class="photo">
+
+    <p>
+      Tere hawale dil ye mera,<br>
+      har saans, har khwab bas tera.
+    </p>
+
+    <p><strong>Will you be my Valentine?</strong></p>
+
+    <button class="yes" onclick="yesClicked()">Yes 💖</button>
+    <button class="no" id="noBtn">No 🙈</button>
+  </div>
+
+  <audio id="bgm" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1e4c82a0b3.mp3" loop></audio>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseenter", moveButton);
+    noBtn.addEventListener("click", moveButton);
+
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function yesClicked() {
+      document.getElementById("bgm").play();
+
+      document.body.innerHTML = `
+        <div style="text-align:center;color:white;">
+          <h1>YAY 💕</h1>
+          <p>Dhruthu, my heart has always known.</p>
+          <p>Tere hawale ho gaya hoon main ✨</p>
+          <p>Happy Valentine’s, my love 🌙</p>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
